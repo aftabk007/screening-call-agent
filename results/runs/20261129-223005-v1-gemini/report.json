@@ -544,7 +544,7 @@
    "baseline": {
     "decision": "review",
     "reasons": [
-     "contract_ok: confidence under 0.8"
+     "contract_ok: hedge words in the quote"
     ],
     "codes": [
      "low_confidence"
@@ -572,7 +572,8 @@
       "meets": true,
       "evidence_ok": true,
       "score": 100,
-      "changed": false
+      "changed": false,
+      "hedged": true
      },
      "day_rate": {
       "value": null,

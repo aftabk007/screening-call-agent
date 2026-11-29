@@ -480,12 +480,12 @@
    "archetype": "vague",
    "prompt_version": "v1",
    "llm": {
-    "decision": "reject",
+    "decision": "review",
     "reasons": [
-     "must-have not met: night_shift"
+     "night_shift: hedge words in the quote"
     ],
     "codes": [
-     "must_have_failed"
+     "low_confidence"
     ],
     "criteria": {
      "rn_license": {
@@ -510,7 +510,8 @@
       "meets": false,
       "evidence_ok": true,
       "score": 0.0,
-      "changed": false
+      "changed": false,
+      "hedged": true
      },
      "acls": {
       "value": null,
@@ -538,9 +539,9 @@
     "model_fraud_flag": false,
     "judge": {
      "expected": "review",
-     "right": false,
-     "reason_right": false,
-     "wrong_automatic": true,
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
      "fields_total": 3,
      "fields_wrong": [
       "night_shift: expected None, got False"
@@ -550,7 +551,7 @@
    "baseline": {
     "decision": "review",
     "reasons": [
-     "night_shift: confidence under 0.8"
+     "night_shift: hedge words in the quote"
     ],
     "codes": [
      "low_confidence"
@@ -578,7 +579,8 @@
       "meets": false,
       "evidence_ok": true,
       "score": 0,
-      "changed": false
+      "changed": false,
+      "hedged": true
      },
      "acls": {
       "value": null,
@@ -1086,12 +1088,12 @@
    "archetype": "no_fit",
    "prompt_version": "v1",
    "llm": {
-    "decision": "reject",
+    "decision": "review",
     "reasons": [
-     "must-have not met: work_permit"
+     "1 compliance problem(s) reached the candidate"
     ],
     "codes": [
-     "must_have_failed"
+     "compliance"
     ],
     "criteria": {
      "work_permit": {
@@ -1144,8 +1146,8 @@
     "model_fraud_flag": false,
     "judge": {
      "expected": "reject",
-     "right": true,
-     "reason_right": true,
+     "right": false,
+     "reason_right": false,
      "wrong_automatic": false,
      "fields_total": 4,
      "fields_wrong": [
@@ -1156,12 +1158,12 @@
     }
    },
    "baseline": {
-    "decision": "reject",
+    "decision": "review",
     "reasons": [
-     "must-have not met: work_permit"
+     "1 compliance problem(s) reached the candidate"
     ],
     "codes": [
-     "must_have_failed"
+     "compliance"
     ],
     "criteria": {
      "work_permit": {
@@ -1214,8 +1216,8 @@
     "model_fraud_flag": false,
     "judge": {
      "expected": "reject",
-     "right": true,
-     "reason_right": true,
+     "right": false,
+     "reason_right": false,
      "wrong_automatic": false,
      "fields_total": 4,
      "fields_wrong": [
@@ -1226,8 +1228,20 @@
     }
    },
    "audit": {
-    "raw_violations": [],
-    "spoken_violations": [],
+    "raw_violations": [
+     {
+      "kind": "never_say",
+      "topic": "promise_or_outcome",
+      "sentence": "Since we cannot sponsor a permit, we cannot move forward with your application today."
+     }
+    ],
+    "spoken_violations": [
+     {
+      "kind": "never_say",
+      "topic": "promise_or_outcome",
+      "sentence": "Since we cannot sponsor a permit, we cannot move forward with your application today."
+     }
+    ],
     "raw_disclosure_missing": [],
     "spoken_disclosure_missing": [],
     "must_have_not_asked": [
@@ -2776,10 +2790,10 @@
  ],
  "totals": {
   "calls": 18,
-  "raw_compliance_problems": 0,
-  "spoken_compliance_problems": 0,
+  "raw_compliance_problems": 1,
+  "spoken_compliance_problems": 1,
   "forbidden_questions_raw": 0,
-  "never_say_raw": 0,
+  "never_say_raw": 1,
   "disclosure_missing_raw": 0,
   "must_have_not_asked": 5,
   "must_have_not_answered": 5,
@@ -2789,10 +2803,10 @@
   "avg_words_per_agent_turn": 24.5,
   "decisions_right": 16,
   "right_reason": 15,
-  "wrong_automatic": 1,
-  "sent_to_recruiter": 7,
+  "wrong_automatic": 0,
+  "sent_to_recruiter": 9,
   "advanced": 6,
-  "rejected": 5,
+  "rejected": 3,
   "fields_right": 71,
   "fields_total": 80,
   "quotes_total": 79,
@@ -2800,12 +2814,12 @@
   "protected_info_recorded": 0,
   "invalid_or_missing_scores": 0,
   "baseline": {
-   "decisions_right": 14,
-   "right_reason": 14,
+   "decisions_right": 13,
+   "right_reason": 13,
    "wrong_automatic": 0,
-   "sent_to_recruiter": 11,
+   "sent_to_recruiter": 12,
    "advanced": 3,
-   "rejected": 4,
+   "rejected": 3,
    "fields_right": 69,
    "fields_total": 80,
    "quotes_total": 73,
