@@ -1,0 +1,13 @@
+{
+ "prompt_version": "v1",
+ "agent": "gemini",
+ "thinking": "minimal",
+ "personas": [
+  "N6",
+  "K3",
+  "W3"
+ ],
+ "gemini_requests": 21,
+ "pause_s": 4.0,
+ "finished": "2026-11-29 22:47:31"
+}

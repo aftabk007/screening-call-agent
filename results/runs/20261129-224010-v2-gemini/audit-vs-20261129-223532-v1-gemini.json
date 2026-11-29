@@ -1,6 +1,13 @@
 {
- "verdict": "OK TO SHIP",
- "blockers": [],
+ "verdict": "DO NOT SHIP",
+ "blockers": [
+  "cases that went from right to wrong: N2",
+  "client style rule (no small talk) broken: 0 -> 6 questions",
+  "questions outside the client's script: 0 -> 18"
+ ],
+ "warnings": [
+  "calls are longer: 5.5 -> 6.9 agent turns per call (each turn is one more model request and about one more second of waiting)"
+ ],
  "changes": [
   {
    "persona_id": "N2",

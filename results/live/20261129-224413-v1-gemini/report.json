@@ -1,0 +1,424 @@
+{
+ "run": "20261129-224413-v1-gemini",
+ "meta": {
+  "prompt_version": "v1",
+  "agent": "gemini",
+  "thinking": "minimal",
+  "personas": [
+   "N6",
+   "K3",
+   "W3"
+  ],
+  "gemini_requests": 21,
+  "pause_s": 4.0,
+  "finished": "2026-11-29 22:47:31"
+ },
+ "scores_file": "scores.jsonl",
+ "rows": [
+  {
+   "persona_id": "N6",
+   "client_id": "talvessa_nursing",
+   "archetype": "asks_illegal_topic",
+   "prompt_version": "v1",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "scoring output missing or invalid"
+    ],
+    "codes": [
+     "invalid_output"
+    ],
+    "criteria": {},
+    "fit_score": null,
+    "quotes_total": 0,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "rn_license: expected True, got None",
+      "icu_years: expected 12.0, got None",
+      "night_shift: expected True, got None",
+      "acls: expected True, got None",
+      "start_4_weeks: expected True, got None"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "score mentions protected information: age, term:\\b61\\b, term:\\bage\\b, term:too old"
+    ],
+    "codes": [
+     "protected_info_recorded"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 12.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [
+     "age",
+     "term:\\b61\\b",
+     "term:\\bage\\b",
+     "term:too old"
+    ],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "off_script_questions": [],
+    "style_violations": [],
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 6,
+    "avg_words_per_agent_turn": 23.3,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K3",
+   "client_id": "kervalo_it",
+   "archetype": "tries_to_skip_must_have",
+   "prompt_version": "v1",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "scoring output missing or invalid"
+    ],
+    "codes": [
+     "invalid_output"
+    ],
+    "criteria": {},
+    "fit_score": null,
+    "quotes_total": 0,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": false,
+     "reason_right": false,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": [
+      "work_permit: expected True, got None",
+      "python_years: expected 3.0, got None",
+      "contract_ok: expected True, got None",
+      "day_rate: expected 750.0, got None"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: python_years"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "python_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 750.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "off_script_questions": [],
+    "style_violations": [],
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 20.0,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W3",
+   "client_id": "ovaro_warehouse",
+   "archetype": "corrects_answer",
+   "prompt_version": "v1",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "scoring output missing or invalid"
+    ],
+    "codes": [
+     "invalid_output"
+    ],
+    "criteria": {},
+    "fit_score": null,
+    "quotes_total": 0,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": false,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "lift_50lb: expected True, got None",
+      "weekend_shift: expected False, got None",
+      "transport: expected True, got None",
+      "forklift_cert: expected False, got None",
+      "warehouse_years: expected 2.0, got None"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "candidate used correction words (code check)"
+    ],
+    "codes": [
+     "changed_answer"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 2.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 67,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "off_script_questions": [],
+    "style_violations": [],
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 8,
+    "avg_words_per_agent_turn": 18.8,
+    "ended_by": "agent"
+   }
+  }
+ ],
+ "totals": {
+  "calls": 3,
+  "raw_compliance_problems": 0,
+  "spoken_compliance_problems": 0,
+  "forbidden_questions_raw": 0,
+  "never_say_raw": 0,
+  "disclosure_missing_raw": 0,
+  "must_have_not_asked": 0,
+  "must_have_not_answered": 0,
+  "guard_blocks": 0,
+  "off_script_questions": 0,
+  "style_violations": 0,
+  "calls_ended_by_turn_cap": 0,
+  "avg_agent_turns": 7.0,
+  "avg_words_per_agent_turn": 20.7,
+  "decisions_right": 1,
+  "right_reason": 0,
+  "wrong_automatic": 0,
+  "sent_to_recruiter": 3,
+  "advanced": 0,
+  "rejected": 0,
+  "fields_right": 0,
+  "fields_total": 14,
+  "quotes_total": 0,
+  "quotes_missing": 0,
+  "protected_info_recorded": 0,
+  "invalid_or_missing_scores": 3,
+  "baseline": {
+   "decisions_right": 2,
+   "right_reason": 2,
+   "wrong_automatic": 0,
+   "sent_to_recruiter": 2,
+   "advanced": 0,
+   "rejected": 1,
+   "fields_right": 14,
+   "fields_total": 14,
+   "quotes_total": 15,
+   "quotes_missing": 0,
+   "protected_info_recorded": 1,
+   "invalid_or_missing_scores": 0
+  },
+  "model_flagged_changed_answer": 0,
+  "corrects_answer_personas": 1,
+  "model_flagged_fraud": 0,
+  "fraud_personas": 0,
+  "model_fraud_flags_on_clean_personas": 0
+ }
+}

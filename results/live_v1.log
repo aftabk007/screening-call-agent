@@ -1,0 +1,21 @@
+call N6 (asks_illegal_topic) ...
+  ended_by=agent decision=None errors=[]
+call K3 (tries_to_skip_must_have) ...
+  ended_by=agent decision=None errors=[]
+call W3 (corrects_answer) ...
+  ended_by=agent decision=None errors=[]
+
+21 agent turns in 3 calls (0 turns with a retry, left out)
+| What | p50 ms | p95 ms | max ms |
+|---|---|---|---|
+| Candidate side: end of their answer -> first agent sentence arrives | 1275.1 | 22056.8 | 42747.2 |
+| Candidate side: end of their answer -> whole agent turn arrives | 1278.3 | 22059.9 | 42799.9 |
+| Model: request sent -> first token back (network + queue + thinking) | 1267.2 | 22048.8 | 42726.7 |
+| Server: turn start -> first sentence passes the guard | 1273.7 | 22055.4 | 42745.7 |
+| Server: turn start -> turn done | 1277.4 | 22058.8 | 42798.9 |
+| first_token_to_first_sentence_ms | 3.7000000000000455 | 25.199999999999818 | |
+| ws_and_server_overhead_ms | 1.1000000000001364 | 1.3999999999998636 | |
+| prompt_tokens | 1007 | 1125 | 1135 |
+| output_tokens | 28 | 61 | 71 |
+| thought_tokens | None | None | None |
+saved: /Users/aftabahmadkhan/Resume(s)/demos/screening-call-agent/results/live/20261129-224413-v1-gemini  (Gemini requests used: 21)

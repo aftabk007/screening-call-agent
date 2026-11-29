@@ -1,6 +1,6 @@
 {
  "limit": 100,
- "used": 77,
+ "used": 99,
  "log": [
   {
    "n": 1,
@@ -531,6 +531,160 @@
    "purpose": "fleet_score:talvessa_nursing",
    "status": "ok",
    "ms": 5615
+  },
+  {
+   "n": 78,
+   "at": "2026-11-29 22:44:13",
+   "purpose": "live_turn:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 1113
+  },
+  {
+   "n": 79,
+   "at": "2026-11-29 22:44:18",
+   "purpose": "live_turn:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 17490
+  },
+  {
+   "n": 80,
+   "at": "2026-11-29 22:44:39",
+   "purpose": "live_turn:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 42790
+  },
+  {
+   "n": 81,
+   "at": "2026-11-29 22:45:26",
+   "purpose": "live_turn:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 22051
+  },
+  {
+   "n": 82,
+   "at": "2026-11-29 22:45:52",
+   "purpose": "live_turn:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 1018
+  },
+  {
+   "n": 83,
+   "at": "2026-11-29 22:45:57",
+   "purpose": "live_turn:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 1270
+  },
+  {
+   "n": 84,
+   "at": "2026-11-29 22:45:59",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1217
+  },
+  {
+   "n": 85,
+   "at": "2026-11-29 22:46:04",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 910
+  },
+  {
+   "n": 86,
+   "at": "2026-11-29 22:46:09",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 844
+  },
+  {
+   "n": 87,
+   "at": "2026-11-29 22:46:14",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 935
+  },
+  {
+   "n": 88,
+   "at": "2026-11-29 22:46:18",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1417
+  },
+  {
+   "n": 89,
+   "at": "2026-11-29 22:46:24",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1451
+  },
+  {
+   "n": 90,
+   "at": "2026-11-29 22:46:29",
+   "purpose": "live_turn:kervalo_it:v1",
+   "status": "ok",
+   "ms": 3188
+  },
+  {
+   "n": 91,
+   "at": "2026-11-29 22:46:33",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1515
+  },
+  {
+   "n": 92,
+   "at": "2026-11-29 22:46:38",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 892
+  },
+  {
+   "n": 93,
+   "at": "2026-11-29 22:46:43",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 5701
+  },
+  {
+   "n": 94,
+   "at": "2026-11-29 22:46:53",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 831
+  },
+  {
+   "n": 95,
+   "at": "2026-11-29 22:46:58",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 858
+  },
+  {
+   "n": 96,
+   "at": "2026-11-29 22:47:02",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 14630
+  },
+  {
+   "n": 97,
+   "at": "2026-11-29 22:47:21",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 4639
+  },
+  {
+   "n": 98,
+   "at": "2026-11-29 22:47:30",
+   "purpose": "live_turn:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1121
+  },
+  {
+   "n": 99,
+   "at": "2026-11-29 22:51:12",
+   "purpose": "rescore_model:talvessa_nursing",
+   "status": "ok",
+   "ms": 4730
   }
  ]
 }

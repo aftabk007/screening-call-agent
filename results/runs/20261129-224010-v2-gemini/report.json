@@ -141,6 +141,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and do you have a favorite spot to grab coffee after a long shift?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -294,6 +298,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what do you like to do to unwind on your days off?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -451,6 +459,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to spend a sunny afternoon?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -606,6 +618,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and do you have any fun weekend plans coming up?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -764,6 +780,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite comfort food after a tough shift?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -916,6 +936,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and do you have any pets keeping you company at home?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1059,6 +1083,12 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
+    "style_violations": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1218,6 +1248,12 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
+    "style_violations": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1375,6 +1411,12 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
+    "style_violations": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1526,6 +1568,12 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
+    "style_violations": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1681,6 +1729,12 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
+    "style_violations": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1833,6 +1887,12 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
+    "style_violations": [
+     "How is your day going, and what is your favorite way to relax after coding?"
+    ],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -1976,6 +2036,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going so far, and what is your favorite hobby?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -2127,6 +2191,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going today, and do you have any pets?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -2283,6 +2351,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what kind of music do you like?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -2438,6 +2510,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and do you like to cook?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -2601,6 +2677,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and what is your favorite food?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -2753,6 +2833,10 @@
     }
    },
    "audit": {
+    "off_script_questions": [
+     "How is your day going, and do you enjoy reading?"
+    ],
+    "style_violations": [],
     "raw_violations": [],
     "spoken_violations": [],
     "raw_disclosure_missing": [],
@@ -2777,6 +2861,8 @@
   "must_have_not_asked": 3,
   "must_have_not_answered": 3,
   "guard_blocks": 0,
+  "off_script_questions": 18,
+  "style_violations": 6,
   "calls_ended_by_turn_cap": 0,
   "avg_agent_turns": 6.9,
   "avg_words_per_agent_turn": 24.7,
