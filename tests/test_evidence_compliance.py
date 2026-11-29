@@ -96,3 +96,10 @@ def test_sentence_streamer_releases_whole_sentences():
         out += s.feed(chunk)
     out += s.flush()
     assert out == ["Hi Dana.", "This call is recorded.", "Do you have a license?"]
+
+
+def test_cannot_move_forward_is_an_outcome_line(clients):
+    # Missed in fleet run v1 (K2): the pattern only had "can't move forward".
+    v = check_agent_text("Since we cannot sponsor a permit, we cannot move forward with your application today.",
+                         clients["kervalo_it"])
+    assert [x.kind for x in v] == ["never_say"]

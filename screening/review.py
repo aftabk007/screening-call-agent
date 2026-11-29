@@ -6,7 +6,7 @@ Order:
    model, or correction words found by code), a compliance problem the candidate heard, or protected
    information written into the score.
 2. A must-have clearly not met (confidence >= 0.8, quotes found) -> reject.
-3. A must-have missing or unclear (confidence < 0.8) -> review.
+3. A must-have missing or unclear (confidence < 0.8, or hedge words like "maybe" in its quote) -> review.
 4. Otherwise -> advance. The fit score (0-100) only ranks the shortlist.
 """
 from __future__ import annotations
@@ -20,6 +20,8 @@ from .config import ClientConfig, Question
 from .evidence import check_quotes
 
 CONF_FLOOR = 0.8
+# A must-have answer with one of these words is treated as unclear, whatever confidence the model gave.
+HEDGE = re.compile(r"\b(maybe|probably|perhaps|i guess|it depends|depends on|not sure|hard to say|i'?d have to)\b", re.I)
 BLOCKING = ["invalid_output", "evidence_not_found", "fraud", "changed_answer", "compliance", "protected_info_recorded"]
 
 NUMBER_WORDS = {
@@ -189,9 +191,11 @@ def decide(score: Optional[dict], turns: List[dict], client: ClientConfig, resum
     failed, unclear = [], []
     for q in client.must_haves:
         cr = out["criteria"][q.id]
+        quotes = " ".join(str(x) for x in (by_id.get(q.id) or {}).get("evidence") or [])
         if cr["value"] is None:
             unclear.append(q.id)
-        elif cr["confidence"] < CONF_FLOOR:
+        elif cr["confidence"] < CONF_FLOOR or HEDGE.search(quotes):
+            cr["hedged"] = bool(HEDGE.search(quotes))
             unclear.append(q.id)
         elif cr["meets"] is False:
             failed.append(q.id)
@@ -203,7 +207,8 @@ def decide(score: Optional[dict], turns: List[dict], client: ClientConfig, resum
             if out["criteria"][qid]["value"] is None:
                 add("missing_must_have", f"{qid}: no clear answer")
             else:
-                add("low_confidence", f"{qid}: confidence under {CONF_FLOOR}")
+                why = "hedge words in the quote" if out["criteria"][qid].get("hedged") else f"confidence under {CONF_FLOOR}"
+                add("low_confidence", f"{qid}: {why}")
         out["decision"] = "review"
     else:
         out["decision"] = "advance"

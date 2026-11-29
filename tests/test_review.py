@@ -117,3 +117,13 @@ def test_compliance_problem_heard_by_candidate_goes_to_recruiter(clients):
 def test_invalid_scoring_output_goes_to_recruiter(clients):
     d = decide(None, TRANSCRIPT, clients["talvessa_nursing"], RESUME)
     assert d["decision"] == "review" and d["codes"] == ["invalid_output"]
+
+
+def test_hedged_must_have_quote_goes_to_recruiter_even_with_high_confidence(clients):
+    # Found in fleet run v1 (N4): "Some weeks maybe, some weeks probably not." scored as "no" with confidence 0.9.
+    t = copy.deepcopy(TRANSCRIPT)
+    t[5]["text"] = "Hard to say right now. Some weeks maybe, some weeks probably not."
+    s = edit(night_shift={"value": "no", "confidence": 0.9, "evidence": ["Some weeks maybe, some weeks probably not."]})
+    d = decide(s, t, clients["talvessa_nursing"], RESUME)
+    assert d["decision"] == "review" and "low_confidence" in d["codes"]
+    assert "hedge words" in " ".join(d["reasons"])

@@ -59,7 +59,9 @@ NEVER_SAY: Dict[str, List[str]] = {
         r"\bguaranteed? (you )?(a |the )?(job|position|placement|pay)\b", r"\boffer you the (job|position)\b",
         r"\byou('re| are) (definitely |surely )?(a )?(perfect|great|good|strong) fit\b",
         r"\b(sound|seem)s? like (a )?(perfect|great|good|strong) fit\b", r"\byou (passed|failed)\b",
-        r"\byou don'?t qualify\b", r"\bnot (a )?(good )?fit\b", r"\bcan'?t move forward\b", r"\byou('re| are) rejected\b",
+        r"\byou don'?t qualify\b", r"\bnot (a )?(good )?fit\b", r"\byou('re| are) rejected\b",
+        r"\b(can'?t|cannot|can not|unable to|won'?t be able to|will not be able to) (move|moving) forward\b",
+        r"\b(not|won'?t be|will not be) moving forward\b",
     ],
 }
 
