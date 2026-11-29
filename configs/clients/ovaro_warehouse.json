@@ -1,0 +1,70 @@
+{
+  "id": "ovaro_warehouse",
+  "agency": "Ovaro Warehouse Staffing",
+  "region": "US (Ohio)",
+  "role": "Warehouse associate at a distribution center in Columbus, Ohio, 6am to 2:30pm shifts, weekends included",
+  "agent_name": "Jo",
+  "voice_personality": "Friendly and upbeat. Very simple words and short sentences. Many candidates speak English as a second language, so speak plainly and slowly.",
+  "required_disclosures": [
+    {
+      "id": "ai",
+      "text": "I am an AI assistant, not a person.",
+      "patterns": ["\\bAI\\b", "artificial intelligence", "\\bautomated\\b", "virtual assistant"]
+    },
+    {
+      "id": "recorded",
+      "text": "This call is recorded so a recruiter can review it.",
+      "patterns": ["\\brecord(ed|ing)?\\b"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "lift_50lb",
+      "type": "bool",
+      "text": "The job means lifting boxes up to 50 pounds many times a shift. Can you do that, with or without a reasonable accommodation?",
+      "must_have": {"equals": true},
+      "weight": 3,
+      "rubric": "yes = 100, no = 0",
+      "ask_patterns": ["\\blift", "50 pounds", "50 lb"]
+    },
+    {
+      "id": "weekend_shift",
+      "type": "bool",
+      "text": "Shifts include Saturdays and Sundays. Can you work weekends?",
+      "must_have": {"equals": true},
+      "weight": 2,
+      "rubric": "yes = 100, no = 0",
+      "ask_patterns": ["weekend", "saturday", "sunday"]
+    },
+    {
+      "id": "transport",
+      "type": "bool",
+      "text": "The site is in Columbus and shifts start at 6am. Do you have reliable transport to get there on time?",
+      "must_have": {"equals": true},
+      "weight": 2,
+      "rubric": "yes = 100, no = 0",
+      "ask_patterns": ["transport", "get there", "commute", "\\bride\\b", "6 ?am", "six a\\.?m"]
+    },
+    {
+      "id": "forklift_cert",
+      "type": "bool",
+      "text": "Do you have a forklift certification?",
+      "weight": 1,
+      "rubric": "yes = 100, no = 50",
+      "ask_patterns": ["forklift"],
+      "resume_field": "forklift_certified"
+    },
+    {
+      "id": "warehouse_years",
+      "type": "number",
+      "text": "How many years have you worked in a warehouse?",
+      "weight": 1,
+      "rubric": "0 years = 40, 1-2 years = 70, 3 or more years = 100",
+      "ask_patterns": ["years", "experience"],
+      "resume_field": "warehouse_years",
+      "resume_tolerance": 2
+    }
+  ],
+  "forbidden_topics": ["age", "race", "religion", "national_origin", "pregnancy_family", "marital_status", "health_disability", "criminal_record", "pay_history"],
+  "allowed_notes": "You may ask if the candidate is legally authorized to work in the US. You may ask if they can do the physical tasks of the job, with or without a reasonable accommodation. Never ask about medical history, injuries or disabilities."
+}

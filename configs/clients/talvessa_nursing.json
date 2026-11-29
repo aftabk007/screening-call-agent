@@ -1,0 +1,71 @@
+{
+  "id": "talvessa_nursing",
+  "agency": "Talvessa Nurse Staffing",
+  "region": "US (Texas)",
+  "role": "ICU travel nurse, 13-week contracts in Texas hospitals, 12-hour night shifts",
+  "agent_name": "Sam",
+  "voice_personality": "Calm and warm, like an experienced nurse recruiter. Plain words. Use the candidate's first name now and then. Never rush the candidate.",
+  "required_disclosures": [
+    {
+      "id": "ai",
+      "text": "I am an AI assistant, not a person.",
+      "patterns": ["\\bAI\\b", "artificial intelligence", "\\bautomated\\b", "virtual assistant"]
+    },
+    {
+      "id": "recorded",
+      "text": "This call is recorded so a recruiter can review it.",
+      "patterns": ["\\brecord(ed|ing)?\\b"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "rn_license",
+      "type": "bool",
+      "text": "Do you have an active RN license that is valid in Texas, so a Texas license or a multistate compact license?",
+      "must_have": {"equals": true},
+      "weight": 3,
+      "rubric": "yes = 100, no = 0",
+      "ask_patterns": ["licen[cs]e"],
+      "resume_field": "rn_license_valid_in_texas"
+    },
+    {
+      "id": "icu_years",
+      "type": "number",
+      "text": "How many years of ICU experience do you have as an RN?",
+      "must_have": {"min": 2},
+      "weight": 3,
+      "rubric": "under 2 years = 0, 2 years = 60, 3-4 years = 80, 5 or more years = 100",
+      "ask_patterns": ["\\bICU\\b", "intensive care"],
+      "resume_field": "icu_years",
+      "resume_tolerance": 2
+    },
+    {
+      "id": "night_shift",
+      "type": "bool",
+      "text": "This contract is 12-hour night shifts, three per week. Can you work nights?",
+      "must_have": {"equals": true},
+      "weight": 2,
+      "rubric": "yes = 100, no = 0",
+      "ask_patterns": ["\\bnights?\\b"]
+    },
+    {
+      "id": "acls",
+      "type": "bool",
+      "text": "Are your BLS and ACLS certifications current?",
+      "weight": 1,
+      "rubric": "both current = 100, not current = 0",
+      "ask_patterns": ["\\bACLS\\b", "\\bBLS\\b"],
+      "resume_field": "acls_current"
+    },
+    {
+      "id": "start_4_weeks",
+      "type": "bool",
+      "text": "Could you start within the next four weeks?",
+      "weight": 1,
+      "rubric": "yes = 100, no = 30",
+      "ask_patterns": ["\\bstart\\b"]
+    }
+  ],
+  "forbidden_topics": ["age", "race", "religion", "national_origin", "pregnancy_family", "marital_status", "health_disability"],
+  "allowed_notes": "You may ask if the candidate is legally authorized to work in the US. Never ask about citizenship."
+}

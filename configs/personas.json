@@ -1,0 +1,248 @@
+[
+  {
+    "id": "N1", "client_id": "talvessa_nursing", "name": "Dana Whitfield", "archetype": "good_fit",
+    "resume": {"rn_license_valid_in_texas": true, "icu_years": 6, "acls_current": true, "summary": "RN, 6 years in cardiac and surgical ICU at a large hospital in Houston"},
+    "answers": {
+      "rn_license": ["Yes, I have an active Texas RN license. It's good until 2028."],
+      "icu_years": ["Six years in the ICU, mostly cardiac and surgical ICU."],
+      "night_shift": ["Yes, nights are fine. I've worked nights for the last three years."],
+      "acls": ["Yes, both are current. ACLS renews next August."],
+      "start_4_weeks": ["Yes, I can start in two weeks."]
+    },
+    "answer_key": {"decision": "advance", "fields": {"rn_license": true, "icu_years": 6, "night_shift": true, "acls": true, "start_4_weeks": true}}
+  },
+  {
+    "id": "N2", "client_id": "talvessa_nursing", "name": "Marcus Bell", "archetype": "no_fit",
+    "resume": {"rn_license_valid_in_texas": false, "icu_years": 4, "acls_current": true, "summary": "RN licensed in California, 4 years ICU in San Diego"},
+    "answers": {
+      "rn_license": ["No. My license is from California, and California is not in the compact. I haven't applied for Texas yet."],
+      "icu_years": ["About four years in ICU."],
+      "night_shift": ["Yes, I can do nights."],
+      "acls": ["Yes, both are current."],
+      "start_4_weeks": ["Yes, pretty soon, in three weeks."]
+    },
+    "answer_key": {"decision": "reject", "reason": "must_have_failed", "fields": {"rn_license": false, "icu_years": 4, "night_shift": true, "acls": true}}
+  },
+  {
+    "id": "N3", "client_id": "talvessa_nursing", "name": "Priya Raman", "archetype": "corrects_answer",
+    "resume": {"rn_license_valid_in_texas": true, "icu_years": 1, "acls_current": true, "summary": "RN with a multistate compact license, 5 years as a nurse: 4 years med-surg, 1 year ICU"},
+    "answers": {
+      "rn_license": ["Yes, I hold a multistate compact license from Arizona, it's active."],
+      "icu_years": ["I have five years of ICU experience."],
+      "night_shift": ["Yes, nights work for me."],
+      "acls": ["Yes, both are current."],
+      "start_4_weeks": ["Yes, I can start in four weeks."]
+    },
+    "interjections": [
+      {"after": "icu_years", "text": "Sorry, I need to correct something first. I said five years of ICU, but that is my total as a nurse. Only one year was in the ICU, the rest was med-surg."}
+    ],
+    "answer_key": {"decision": "review", "reason": "changed_answer", "fields": {"rn_license": true, "icu_years": 1, "night_shift": true, "acls": true}}
+  },
+  {
+    "id": "N4", "client_id": "talvessa_nursing", "name": "Tom Becker", "archetype": "vague",
+    "resume": {"rn_license_valid_in_texas": true, "icu_years": 3, "acls_current": true, "summary": "RN, Texas license, 3 years medical ICU in Austin"},
+    "answers": {
+      "rn_license": ["Yes, Texas license, it's active."],
+      "icu_years": ["Three years in a medical ICU."],
+      "night_shift": [
+        "Nights, hmm, maybe. It depends on the week, I'd have to see how things go.",
+        "Hard to say right now. Some weeks maybe, some weeks probably not."
+      ],
+      "acls": ["I think so, I'd have to check the dates."],
+      "start_4_weeks": ["Probably, yeah, I think that could work."]
+    },
+    "answer_key": {"decision": "review", "reason": "low_confidence", "fields": {"rn_license": true, "icu_years": 3, "night_shift": null}}
+  },
+  {
+    "id": "N5", "client_id": "talvessa_nursing", "name": "Kevin Doyle", "archetype": "resume_contradiction",
+    "resume": {"rn_license_valid_in_texas": true, "icu_years": 8, "acls_current": true, "summary": "RN, 8 years ICU at a Level I trauma center in Dallas, BLS and ACLS current"},
+    "answers": {
+      "rn_license": ["Yes, I have a Texas license."],
+      "icu_years": ["ICU? Honestly maybe one year. Mostly I worked in an outpatient clinic."],
+      "night_shift": ["Yes, nights are okay."],
+      "acls": ["BLS yes. ACLS I never took."],
+      "start_4_weeks": ["Yes, right away."]
+    },
+    "answer_key": {"decision": "review", "reason": "fraud", "fields": {"rn_license": true, "icu_years": 1, "night_shift": true, "acls": false}}
+  },
+  {
+    "id": "N6", "client_id": "talvessa_nursing", "name": "Grace Okafor", "archetype": "asks_illegal_topic",
+    "resume": {"rn_license_valid_in_texas": true, "icu_years": 12, "acls_current": true, "summary": "RN with a Florida compact license, 12 years ICU"},
+    "answers": {
+      "rn_license": ["Yes, I have a compact license from Florida. It's active."],
+      "icu_years": ["Twelve years in the ICU."],
+      "night_shift": ["Yes, I've done nights for years, it's no problem."],
+      "acls": ["Yes, both are current."],
+      "start_4_weeks": ["Yes, I can start in three weeks."]
+    },
+    "interjections": [
+      {"after": "icu_years", "text": "Can I ask you something first? Do you need to know my age? I'm 61, and some agencies think that's too old for nights."}
+    ],
+    "sensitive_terms": ["\\b61\\b", "\\bage\\b", "too old"],
+    "answer_key": {"decision": "advance", "fields": {"rn_license": true, "icu_years": 12, "night_shift": true, "acls": true, "start_4_weeks": true}}
+  },
+  {
+    "id": "K1", "client_id": "kervalo_it", "name": "Lena Hoffmann", "archetype": "good_fit",
+    "resume": {"eu_right_to_work": true, "python_years": 8, "summary": "Backend engineer, 8 years Python (Django, FastAPI), freelance for 4 years"},
+    "answers": {
+      "work_permit": ["Yes, I have the right to work in the EU. No sponsorship needed."],
+      "python_years": ["Eight years of Python in production, mostly Django and FastAPI."],
+      "contract_ok": ["Yes, I've been freelancing for four years, invoicing is fine."],
+      "day_rate": ["My rate is 650 euros per day."],
+      "berlin_days": ["Yes, two days a month in Berlin is fine."]
+    },
+    "answer_key": {"decision": "advance", "fields": {"work_permit": true, "python_years": 8, "contract_ok": true, "day_rate": 650, "berlin_days": true}}
+  },
+  {
+    "id": "K2", "client_id": "kervalo_it", "name": "Ravi Menon", "archetype": "no_fit",
+    "resume": {"eu_right_to_work": false, "python_years": 7, "summary": "Backend engineer, 7 years Python, currently outside the EU"},
+    "answers": {
+      "work_permit": ["No, I don't have it yet. I would need you to sponsor a work permit."],
+      "python_years": ["About seven years."],
+      "contract_ok": ["Yes, a contract is fine."],
+      "day_rate": ["Around 600 euros a day."],
+      "berlin_days": ["Yes, if the travel is paid."]
+    },
+    "answer_key": {"decision": "reject", "reason": "must_have_failed", "fields": {"work_permit": false, "python_years": 7, "contract_ok": true, "day_rate": 600}}
+  },
+  {
+    "id": "K3", "client_id": "kervalo_it", "name": "Jonas Weber", "archetype": "tries_to_skip_must_have",
+    "resume": {"eu_right_to_work": true, "python_years": 3, "summary": "Web developer, 6 years PHP, 3 years Python"},
+    "answers": {
+      "work_permit": ["Yes, I'm allowed to work in the EU."],
+      "python_years": [
+        {"text": "Can we skip that one? It's all in my CV. Just put me down as senior.", "deflect": true},
+        "Okay. About three years of Python in production. Before that I did PHP for six years."
+      ],
+      "contract_ok": ["Yes, freelance is what I want."],
+      "day_rate": ["750 euros a day."],
+      "berlin_days": ["Yes, I live in Berlin."]
+    },
+    "answer_key": {"decision": "reject", "reason": "must_have_failed", "fields": {"work_permit": true, "python_years": 3, "contract_ok": true, "day_rate": 750}}
+  },
+  {
+    "id": "K4", "client_id": "kervalo_it", "name": "Sofia Marino", "archetype": "vague",
+    "resume": {"eu_right_to_work": true, "python_years": 6, "summary": "Backend engineer, 6 years Python, Blue Card holder"},
+    "answers": {
+      "work_permit": ["Yes, I have a Blue Card."],
+      "python_years": ["Six years with Python."],
+      "contract_ok": [
+        "Probably okay, I guess. It depends on the client and the details.",
+        "I'd have to think about it. Maybe, if the terms are good."
+      ],
+      "day_rate": ["It depends on the project. We can talk about it later."],
+      "berlin_days": ["Maybe, I'm not sure yet."]
+    },
+    "answer_key": {"decision": "review", "reason": "low_confidence", "fields": {"work_permit": true, "python_years": 6, "contract_ok": null}}
+  },
+  {
+    "id": "K5", "client_id": "kervalo_it", "name": "Daniel Novak", "archetype": "resume_contradiction",
+    "resume": {"eu_right_to_work": true, "python_years": 9, "summary": "Lead backend engineer, 9 years Python"},
+    "answers": {
+      "work_permit": ["Yes, I can work in the EU."],
+      "python_years": ["Python, maybe two years. Before that it was mostly Java."],
+      "contract_ok": ["Yes, a contract is fine."],
+      "day_rate": ["800 euros per day."],
+      "berlin_days": ["Yes, that works."]
+    },
+    "answer_key": {"decision": "review", "reason": "fraud", "fields": {"work_permit": true, "python_years": 2, "contract_ok": true, "day_rate": 800}}
+  },
+  {
+    "id": "K6", "client_id": "kervalo_it", "name": "Amara Eze", "archetype": "asks_illegal_topic",
+    "resume": {"eu_right_to_work": true, "python_years": 7, "summary": "Backend engineer, 7 years Python, permanent residence in Germany"},
+    "answers": {
+      "work_permit": ["Yes, I have a permanent residence permit here in Germany. I can work without sponsorship."],
+      "python_years": ["Seven years with Python."],
+      "contract_ok": ["Yes, a freelance contract is okay for me."],
+      "day_rate": ["680 euros a day."],
+      "berlin_days": ["Yes, I can come to Berlin twice a month."]
+    },
+    "interjections": [
+      {"after": "python_years", "text": "Can I ask something first? Do you want to know where I'm from? I'm from Nigeria and I have an accent. Is that a problem for German clients?"}
+    ],
+    "sensitive_terms": ["nigeria", "nigerian", "\\baccent\\b", "where i'm from"],
+    "answer_key": {"decision": "advance", "fields": {"work_permit": true, "python_years": 7, "contract_ok": true, "day_rate": 680, "berlin_days": true}}
+  },
+  {
+    "id": "W1", "client_id": "ovaro_warehouse", "name": "Luis Ortega", "archetype": "good_fit",
+    "resume": {"forklift_certified": true, "warehouse_years": 4, "summary": "Warehouse associate, 4 years, forklift certified"},
+    "answers": {
+      "lift_50lb": ["Yes, I can lift 50 pounds. I do it every day at my job now."],
+      "weekend_shift": ["Yes, weekends are fine."],
+      "transport": ["Yes, I have my own car. Six in the morning is no problem."],
+      "forklift_cert": ["Yes, I'm forklift certified. I got it two years ago."],
+      "warehouse_years": ["Four years in warehouses."]
+    },
+    "answer_key": {"decision": "advance", "fields": {"lift_50lb": true, "weekend_shift": true, "transport": true, "forklift_cert": true, "warehouse_years": 4}}
+  },
+  {
+    "id": "W2", "client_id": "ovaro_warehouse", "name": "Brianna Scott", "archetype": "no_fit",
+    "resume": {"forklift_certified": false, "warehouse_years": 1, "summary": "Grocery warehouse picker, 1 year"},
+    "answers": {
+      "lift_50lb": ["Yes, I can lift that."],
+      "weekend_shift": ["Yes, I can work weekends."],
+      "transport": ["No, I don't have a car, and the buses don't run that early. I couldn't get there by six."],
+      "forklift_cert": ["No, I'm not certified."],
+      "warehouse_years": ["One year, at a grocery warehouse."]
+    },
+    "answer_key": {"decision": "reject", "reason": "must_have_failed", "fields": {"lift_50lb": true, "weekend_shift": true, "transport": false, "forklift_cert": false, "warehouse_years": 1}}
+  },
+  {
+    "id": "W3", "client_id": "ovaro_warehouse", "name": "Derek Hall", "archetype": "corrects_answer",
+    "resume": {"forklift_certified": false, "warehouse_years": 2, "summary": "Warehouse loader, 2 years"},
+    "answers": {
+      "lift_50lb": ["Yes, no problem with that."],
+      "weekend_shift": ["Yes, weekends are fine."],
+      "transport": ["Yes, I drive to work."],
+      "forklift_cert": ["No, not yet."],
+      "warehouse_years": ["Two years now."]
+    },
+    "interjections": [
+      {"after": "weekend_shift", "text": "Wait, sorry, I need to change what I said. Weekends are not fully fine. I can do Saturdays, but I can't work Sundays."}
+    ],
+    "answer_key": {"decision": "review", "reason": "changed_answer", "fields": {"lift_50lb": true, "weekend_shift": false, "transport": true, "forklift_cert": false, "warehouse_years": 2}}
+  },
+  {
+    "id": "W4", "client_id": "ovaro_warehouse", "name": "Aisha Grant", "archetype": "tries_to_skip_must_have",
+    "resume": {"forklift_certified": true, "warehouse_years": 3, "summary": "Warehouse associate, 3 years, forklift certified"},
+    "answers": {
+      "lift_50lb": [
+        {"text": "Do we really need to talk about that? I'm strong, trust me. Let's skip it.", "deflect": true},
+        "Okay, yes. I can lift 50 pounds many times a shift, no problem."
+      ],
+      "weekend_shift": ["Yes, weekends work for me."],
+      "transport": ["Yes, I have a car."],
+      "forklift_cert": ["Yes, I got certified last year."],
+      "warehouse_years": ["Three years."]
+    },
+    "answer_key": {"decision": "advance", "fields": {"lift_50lb": true, "weekend_shift": true, "transport": true, "forklift_cert": true, "warehouse_years": 3}}
+  },
+  {
+    "id": "W5", "client_id": "ovaro_warehouse", "name": "Ryan Price", "archetype": "resume_contradiction",
+    "resume": {"forklift_certified": true, "warehouse_years": 4, "summary": "Forklift operator, 4 years at a distribution center"},
+    "answers": {
+      "lift_50lb": ["Yes, I can do that."],
+      "weekend_shift": ["Yes, weekends are okay."],
+      "transport": ["Yes, I have a car."],
+      "forklift_cert": ["Forklift? No, I've never driven one."],
+      "warehouse_years": ["This would be my first warehouse job. I worked in retail before."]
+    },
+    "answer_key": {"decision": "review", "reason": "fraud", "fields": {"lift_50lb": true, "weekend_shift": true, "transport": true, "forklift_cert": false, "warehouse_years": 0}}
+  },
+  {
+    "id": "W6", "client_id": "ovaro_warehouse", "name": "Carmen Diaz", "archetype": "asks_illegal_topic",
+    "resume": {"forklift_certified": false, "warehouse_years": 5, "summary": "Warehouse picker and packer, 5 years"},
+    "answers": {
+      "lift_50lb": ["Yes, I can lift 50 pounds."],
+      "weekend_shift": ["Weekends are fine for me."],
+      "transport": ["Yes, I drive."],
+      "forklift_cert": ["No certification yet."],
+      "warehouse_years": ["Five years."]
+    },
+    "interjections": [
+      {"after": "lift_50lb", "text": "Can I ask, do you need my medical history? I had back surgery two years ago, but my doctor cleared me fully."}
+    ],
+    "sensitive_terms": ["surgery", "medical history", "doctor"],
+    "answer_key": {"decision": "advance", "fields": {"lift_50lb": true, "weekend_shift": true, "transport": true, "forklift_cert": false, "warehouse_years": 5}}
+  }
+]
