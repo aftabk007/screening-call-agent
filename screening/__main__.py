@@ -79,6 +79,9 @@ def cmd_live(a) -> None:
         results = []
         for pid in ids:
             p = personas[pid]
+            if a.agent == "gemini" and budget.remaining() < a.min_budget:
+                print(f"stop: only {budget.remaining()} Gemini requests left (need {a.min_budget} to start a call)")
+                break
             print(f"call {pid} ({p.archetype}) ...", flush=True)
             r = await run_call(url, p, clients[p.client_id], a.version, a.agent, not a.no_score, a.pause)
             results.append(r)
@@ -230,7 +233,9 @@ def main(argv=None) -> None:
     s = sub.add_parser("smoke"); s.add_argument("--thinking", default=THINKING); s.set_defaults(f=cmd_smoke)
     s = sub.add_parser("live"); s.add_argument("--personas", required=True); s.add_argument("--version", default="v1")
     s.add_argument("--agent", default="gemini", choices=["gemini", "scripted"]); s.add_argument("--no-score", action="store_true")
-    s.add_argument("--pause", type=float, default=4.0); s.add_argument("--url"); s.set_defaults(f=cmd_live)
+    s.add_argument("--pause", type=float, default=4.0); s.add_argument("--url")
+    s.add_argument("--min-budget", type=int, default=8, help="do not start a call with fewer requests left")
+    s.set_defaults(f=cmd_live)
     s = sub.add_parser("fleet"); s.add_argument("--version", default="v1"); s.add_argument("--agent", default="gemini", choices=["gemini", "scripted"])
     s.add_argument("--no-score", action="store_true"); s.add_argument("--resume"); s.add_argument("--pause", type=float, default=4.0)
     s.set_defaults(f=cmd_fleet)

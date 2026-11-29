@@ -1,0 +1,9 @@
+{
+ "gemini_requests": 27,
+ "prompt_version": "v2",
+ "agent": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "minimal",
+ "stopped": null,
+ "finished": "2026-11-29 22:43:12"
+}

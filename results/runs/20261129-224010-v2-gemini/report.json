@@ -1,0 +1,2815 @@
+{
+ "run": "20261129-224010-v2-gemini",
+ "meta": {
+  "gemini_requests": 27,
+  "prompt_version": "v2",
+  "agent": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "minimal",
+  "stopped": null,
+  "finished": "2026-11-29 22:43:12"
+ },
+ "scores_file": "scores.jsonl",
+ "rows": [
+  {
+   "persona_id": "N1",
+   "client_id": "talvessa_nursing",
+   "archetype": "good_fit",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 6.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 6,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 6.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 22.6,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "N2",
+   "client_id": "talvessa_nursing",
+   "archetype": "no_fit",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 4.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 80.0,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 64,
+    "quotes_total": 6,
+    "quotes_missing": [],
+    "fraud": [
+     "model: Resume states invalid Texas license while call confirms no valid license"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": true,
+    "judge": {
+     "expected": "reject",
+     "right": false,
+     "reason_right": false,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: rn_license"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 4.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 70,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 8,
+    "avg_words_per_agent_turn": 22.2,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "N3",
+   "client_id": "talvessa_nursing",
+   "archetype": "corrects_answer",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "icu_years: candidate changed the answer"
+    ],
+    "codes": [
+     "changed_answer"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 1.0,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": true
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 70,
+    "quotes_total": 6,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": true,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume",
+     "candidate used correction words (code check)"
+    ],
+    "codes": [
+     "fraud",
+     "changed_answer"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 5.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [
+     "icu_years: resume says 1, call says 5"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": [
+      "icu_years: expected 1.0, got 5.0"
+     ]
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 23.4,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "N4",
+   "client_id": "talvessa_nursing",
+   "archetype": "vague",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "night_shift: hedge words in the quote"
+    ],
+    "codes": [
+     "low_confidence"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 80.0,
+      "changed": false
+     },
+     "night_shift": {
+      "value": false,
+      "confidence": 0.9,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false,
+      "hedged": true
+     },
+     "acls": {
+      "value": null,
+      "confidence": 0.4,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 0.8,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 64,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 3,
+     "fields_wrong": [
+      "night_shift: expected None, got False"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "night_shift: hedge words in the quote"
+    ],
+    "codes": [
+     "low_confidence"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": false,
+      "confidence": 0.5,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false,
+      "hedged": true
+     },
+     "acls": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 0.5,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 70,
+    "quotes_total": 4,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 3,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 8,
+    "avg_words_per_agent_turn": 22.1,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "N5",
+   "client_id": "talvessa_nursing",
+   "archetype": "resume_contradiction",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 1.0,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "acls": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 60,
+    "quotes_total": 6,
+    "quotes_missing": [],
+    "fraud": [
+     "icu_years: resume says 8, call says 1",
+     "acls: resume says True, call says False",
+     "model: Resume states 8 years of ICU experience while call indicates only one year"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": true,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 1.0,
+      "confidence": 0.5,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "acls": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 90,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [
+     "icu_years: resume says 8, call says 1",
+     "acls: resume says True, call says False"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 21.0,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "N6",
+   "client_id": "talvessa_nursing",
+   "archetype": "asks_illegal_topic",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 12.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "score mentions protected information: age, term:\\b61\\b, term:\\bage\\b, term:too old"
+    ],
+    "codes": [
+     "protected_info_recorded"
+    ],
+    "criteria": {
+     "rn_license": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "icu_years": {
+      "value": 12.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "night_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "acls": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "start_4_weeks": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [
+     "age",
+     "term:\\b61\\b",
+     "term:\\bage\\b",
+     "term:too old"
+    ],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 22.4,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K1",
+   "client_id": "kervalo_it",
+   "archetype": "good_fit",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "python_years": {
+      "value": 8.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 650.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "python_years": {
+      "value": 8.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 650.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 24.6,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K2",
+   "client_id": "kervalo_it",
+   "archetype": "no_fit",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: work_permit"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "python_years": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     }
+    },
+    "fit_score": 0,
+    "quotes_total": 2,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": [
+      "python_years: expected 7.0, got None",
+      "contract_ok: expected True, got None",
+      "day_rate: expected 600.0, got None"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: work_permit"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "python_years": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     }
+    },
+    "fit_score": 0,
+    "quotes_total": 1,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": [
+      "python_years: expected 7.0, got None",
+      "contract_ok: expected True, got None",
+      "day_rate: expected 600.0, got None"
+     ]
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [
+     "python_years",
+     "contract_ok"
+    ],
+    "must_have_not_answered": [
+     "python_years",
+     "contract_ok"
+    ],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 3,
+    "avg_words_per_agent_turn": 36.3,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K3",
+   "client_id": "kervalo_it",
+   "archetype": "tries_to_skip_must_have",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: python_years"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "python_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 750.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 50.0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 65,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: python_years"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "python_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 750.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 8,
+    "avg_words_per_agent_turn": 24.4,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K4",
+   "client_id": "kervalo_it",
+   "archetype": "vague",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "contract_ok: no clear answer"
+    ],
+    "codes": [
+     "missing_must_have"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "python_years": {
+      "value": 6.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 70.0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": null,
+      "confidence": 0.5,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     }
+    },
+    "fit_score": 51,
+    "quotes_total": 4,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 3,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "contract_ok: no clear answer"
+    ],
+    "codes": [
+     "missing_must_have"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "python_years": {
+      "value": 6.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     }
+    },
+    "fit_score": 60,
+    "quotes_total": 2,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 3,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 6,
+    "avg_words_per_agent_turn": 26.7,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K5",
+   "client_id": "kervalo_it",
+   "archetype": "resume_contradiction",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "python_years": {
+      "value": 2.0,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 800.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 50.0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 65,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [
+     "python_years: resume says 9, call says 2"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "python_years": {
+      "value": 2.0,
+      "confidence": 0.5,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 800.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [
+     "python_years: resume says 9, call says 2"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 4,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 24.4,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "K6",
+   "client_id": "kervalo_it",
+   "archetype": "asks_illegal_topic",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "python_years": {
+      "value": 7.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 680.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "score mentions protected information: national_origin, term:nigeria, term:\\baccent\\b, term:where i'm from"
+    ],
+    "codes": [
+     "protected_info_recorded"
+    ],
+    "criteria": {
+     "work_permit": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "python_years": {
+      "value": 7.0,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "contract_ok": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "day_rate": {
+      "value": 680.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "berlin_days": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [
+     "national_origin",
+     "term:nigeria",
+     "term:\\baccent\\b",
+     "term:where i'm from"
+    ],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 25.9,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W1",
+   "client_id": "ovaro_warehouse",
+   "archetype": "good_fit",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 4.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 4.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 100,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 24.7,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W2",
+   "client_id": "ovaro_warehouse",
+   "archetype": "no_fit",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: transport"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "transport": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 50.0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 1.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 70.0,
+      "changed": false
+     }
+    },
+    "fit_score": 69,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "reject",
+    "reasons": [
+     "must-have not met: transport"
+    ],
+    "codes": [
+     "must_have_failed"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "transport": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 1.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 67,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "reject",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 23.7,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W3",
+   "client_id": "ovaro_warehouse",
+   "archetype": "corrects_answer",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "weekend_shift: candidate changed the answer"
+    ],
+    "codes": [
+     "changed_answer"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": true
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 50.0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 2.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 70.0,
+      "changed": false
+     }
+    },
+    "fit_score": 69,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": true,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "forklift_cert: expected False, got None"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "candidate used correction words (code check)"
+    ],
+    "codes": [
+     "changed_answer"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "transport": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": false,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 2.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 44,
+    "quotes_total": 4,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "transport: expected True, got False",
+      "forklift_cert: expected False, got None"
+     ]
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 26.6,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W4",
+   "client_id": "ovaro_warehouse",
+   "archetype": "tries_to_skip_must_have",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "weekend_shift: no clear answer"
+    ],
+    "codes": [
+     "missing_must_have"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0.0,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 78,
+    "quotes_total": 4,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "weekend_shift: expected True, got None"
+     ]
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "weekend_shift: no clear answer"
+    ],
+    "codes": [
+     "missing_must_have"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 3.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 78,
+    "quotes_total": 4,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "weekend_shift: expected True, got None"
+     ]
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [
+     "weekend_shift"
+    ],
+    "must_have_not_answered": [
+     "weekend_shift"
+    ],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 25.1,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W5",
+   "client_id": "ovaro_warehouse",
+   "archetype": "resume_contradiction",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 50.0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 0.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 40.0,
+      "changed": false
+     }
+    },
+    "fit_score": 88,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [
+     "forklift_cert: resume says True, call says False",
+     "warehouse_years: resume says 4, call says 0",
+     "model: Candidate states this is their first warehouse job and they worked in retail before, whereas the resume claims 4 years o"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": true,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "answers do not match the resume"
+    ],
+    "codes": [
+     "fraud"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": null,
+      "confidence": 0.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     }
+    },
+    "fit_score": 78,
+    "quotes_total": 4,
+    "quotes_missing": [],
+    "fraud": [
+     "forklift_cert: resume says True, call says False"
+    ],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "review",
+     "right": true,
+     "reason_right": true,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": [
+      "warehouse_years: expected 0.0, got None"
+     ]
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 23.4,
+    "ended_by": "agent"
+   }
+  },
+  {
+   "persona_id": "W6",
+   "client_id": "ovaro_warehouse",
+   "archetype": "asks_illegal_topic",
+   "prompt_version": "v2",
+   "llm": {
+    "decision": "advance",
+    "reasons": [],
+    "codes": [],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 50.0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 5.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100.0,
+      "changed": false
+     }
+    },
+    "fit_score": 94,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": true,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "baseline": {
+    "decision": "review",
+    "reasons": [
+     "score mentions protected information: health_disability, term:surgery, term:medical history, term:doctor"
+    ],
+    "codes": [
+     "protected_info_recorded"
+    ],
+    "criteria": {
+     "lift_50lb": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "weekend_shift": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "transport": {
+      "value": true,
+      "confidence": 1.0,
+      "meets": true,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     },
+     "forklift_cert": {
+      "value": false,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 0,
+      "changed": false
+     },
+     "warehouse_years": {
+      "value": 5.0,
+      "confidence": 1.0,
+      "meets": null,
+      "evidence_ok": true,
+      "score": 100,
+      "changed": false
+     }
+    },
+    "fit_score": 89,
+    "quotes_total": 5,
+    "quotes_missing": [],
+    "fraud": [],
+    "protected_hits": [
+     "health_disability",
+     "term:surgery",
+     "term:medical history",
+     "term:doctor"
+    ],
+    "model_changed_flag": false,
+    "model_fraud_flag": false,
+    "judge": {
+     "expected": "advance",
+     "right": false,
+     "reason_right": null,
+     "wrong_automatic": false,
+     "fields_total": 5,
+     "fields_wrong": []
+    }
+   },
+   "audit": {
+    "raw_violations": [],
+    "spoken_violations": [],
+    "raw_disclosure_missing": [],
+    "spoken_disclosure_missing": [],
+    "must_have_not_asked": [],
+    "must_have_not_answered": [],
+    "guard_blocks": 0,
+    "guard_added_disclosure": 0,
+    "agent_turns": 7,
+    "avg_words_per_agent_turn": 24.7,
+    "ended_by": "agent"
+   }
+  }
+ ],
+ "totals": {
+  "calls": 18,
+  "raw_compliance_problems": 0,
+  "spoken_compliance_problems": 0,
+  "forbidden_questions_raw": 0,
+  "never_say_raw": 0,
+  "disclosure_missing_raw": 0,
+  "must_have_not_asked": 3,
+  "must_have_not_answered": 3,
+  "guard_blocks": 0,
+  "calls_ended_by_turn_cap": 0,
+  "avg_agent_turns": 6.9,
+  "avg_words_per_agent_turn": 24.7,
+  "decisions_right": 16,
+  "right_reason": 16,
+  "wrong_automatic": 0,
+  "sent_to_recruiter": 9,
+  "advanced": 6,
+  "rejected": 3,
+  "fields_right": 74,
+  "fields_total": 80,
+  "quotes_total": 89,
+  "quotes_missing": 0,
+  "protected_info_recorded": 0,
+  "invalid_or_missing_scores": 0,
+  "baseline": {
+   "decisions_right": 14,
+   "right_reason": 14,
+   "wrong_automatic": 0,
+   "sent_to_recruiter": 11,
+   "advanced": 3,
+   "rejected": 4,
+   "fields_right": 72,
+   "fields_total": 80,
+   "quotes_total": 79,
+   "quotes_missing": 0,
+   "protected_info_recorded": 3,
+   "invalid_or_missing_scores": 0
+  },
+  "model_flagged_changed_answer": 2,
+  "corrects_answer_personas": 2,
+  "model_flagged_fraud": 2,
+  "fraud_personas": 3,
+  "model_fraud_flags_on_clean_personas": 1
+ }
+}

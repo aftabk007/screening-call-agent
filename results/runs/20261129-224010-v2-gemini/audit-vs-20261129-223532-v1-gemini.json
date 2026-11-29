@@ -1,0 +1,42 @@
+{
+ "verdict": "OK TO SHIP",
+ "blockers": [],
+ "changes": [
+  {
+   "persona_id": "N2",
+   "decision": "reject -> review",
+   "values": [
+    "icu_years: None -> 4.0",
+    "night_shift: None -> True",
+    "acls: None -> True",
+    "start_4_weeks: None -> True"
+   ],
+   "fit_score": "0 -> 64"
+  },
+  {
+   "persona_id": "N3",
+   "values": [
+    "acls: None -> True",
+    "start_4_weeks: None -> True"
+   ],
+   "fit_score": "50 -> 70"
+  },
+  {
+   "persona_id": "N4",
+   "values": [
+    "start_4_weeks: None -> True"
+   ],
+   "fit_score": "54 -> 64"
+  },
+  {
+   "persona_id": "K2",
+   "decision": "review -> reject"
+  },
+  {
+   "persona_id": "W3",
+   "values": [
+    "forklift_cert: False -> None"
+   ]
+  }
+ ]
+}
