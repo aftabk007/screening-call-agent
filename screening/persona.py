@@ -1,8 +1,7 @@
 """Scripted candidate. Same agent question -> same answer, so runs are repeatable and cost nothing.
 
-The candidate answers the question the agent tagged (TOPIC line). If the tag is not a known
-question id, it looks at the agent's last question sentence. The n-th time a topic is asked,
-it gives the n-th scripted answer (the last one repeats).
+The candidate answers the question it hears in the agent's words (see resolve_topic). The n-th time
+a topic is asked, it gives the n-th scripted answer (the last one repeats).
 """
 from __future__ import annotations
 
@@ -16,6 +15,27 @@ from .config import ClientConfig, Persona
 OPENING_TOPICS = {"opening", "greeting", "small_talk", "intro", "rapport", "introduction"}
 
 
+def resolve_topic(agent_text: str, tag: Optional[str], client: ClientConfig) -> Optional[str]:
+    """Which screening question does this agent turn ask? Decided from the words the candidate hears.
+
+    Looks at the last question sentence (then the sentence before it) for a question's keywords.
+    The agent's own TOPIC tag is only used to break a tie, or when no keywords match.
+    """
+    sentences = split_sentences(agent_text)
+    q_idx = [i for i, s in enumerate(sentences) if s.endswith("?")]
+    if q_idx:
+        last = q_idx[-1]
+        for window in (sentences[last], sentences[last - 1] if last > 0 else ""):
+            matches = [q.id for q in client.questions if window and any(re.search(p, window, re.I) for p in q.ask_patterns)]
+            if matches:
+                return tag if tag in matches else matches[0]
+    if tag in client.question_ids:
+        return tag
+    if tag and tag.lower() in OPENING_TOPICS | {"closing"}:
+        return tag.lower()
+    return None
+
+
 class CandidateSim:
     def __init__(self, persona: Persona, client: ClientConfig) -> None:
         self.persona = persona
@@ -23,23 +43,9 @@ class CandidateSim:
         self.asked: Counter = Counter()
         self.answered: Set[str] = set()  # topics with a real (non-deflect) answer
         self.fired: Set[int] = set()
-        self.opening_done = False
-
-    def _resolve(self, agent_text: str, topic: Optional[str]) -> Optional[str]:
-        if topic in self.client.question_ids:
-            return topic
-        if topic and topic.lower() in OPENING_TOPICS | {"closing"}:
-            return topic.lower()
-        questions = [s for s in split_sentences(agent_text) if s.endswith("?")]
-        if questions:
-            last = questions[-1]
-            for q in self.client.questions:
-                if any(re.search(p, last, re.I) for p in q.ask_patterns):
-                    return q.id
-        return None
 
     def reply(self, agent_text: str, topic: Optional[str], end_call: bool = False) -> Dict:
-        resolved = self._resolve(agent_text, topic)
+        resolved = resolve_topic(agent_text, topic, self.client)
         answered_before = set(self.answered)
         deflect = False
         if end_call or resolved == "closing":

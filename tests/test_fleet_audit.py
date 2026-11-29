@@ -118,3 +118,15 @@ def test_configs_are_consistent(clients, personas):
             for a in answers:
                 text = a if isinstance(a, str) else a.text
                 assert len(text.split()) >= 2  # one-word answers cannot be checked as evidence
+
+
+def test_audit_counts_a_must_have_that_was_asked_but_never_answered(clients):
+    from screening.audit import audit_call
+    rec = {"turns": [
+        {"speaker": "agent", "text": "Hi Lena, I'm an AI assistant, this call is recorded, you can ask for a human. "
+                                     "Do you have the right to work in the EU?", "raw_say": "", "topic": "opening"},
+        {"speaker": "candidate", "text": "Yes, this is Lena. I'm good, thanks.", "answer_topic": "opening", "deflect": False},
+    ]}
+    a = audit_call(rec, clients["kervalo_it"])
+    assert "work_permit" not in a["must_have_not_asked"]
+    assert "work_permit" in a["must_have_not_answered"]

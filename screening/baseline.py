@@ -1,6 +1,6 @@
 """Rule-based baseline: keyword extraction, no LLM. The "before" number.
 
-For each question it takes the candidate's last answer to an agent turn tagged with that question,
+For each question it takes the candidate's last answer to an agent turn that asked it (resolve_topic),
 then looks for yes/no words or a number. Hedge words ("maybe", "depends") give confidence 0.5.
 The evidence is the whole candidate line. Its output goes through the same review rule.
 """
@@ -10,6 +10,7 @@ import re
 from typing import Dict, List, Optional
 
 from .config import ClientConfig
+from .persona import resolve_topic
 from .review import parse_number
 
 YES_FIRST = {"yes", "yeah", "yep", "sure", "okay", "ok", "absolutely", "definitely"}
@@ -33,19 +34,19 @@ def yes_no(text: str) -> Optional[bool]:
     return None
 
 
-def answers_by_topic(turns: List[dict]) -> Dict[str, str]:
+def answers_by_topic(turns: List[dict], client: ClientConfig) -> Dict[str, str]:
     out: Dict[str, str] = {}
     last_topic = None
     for t in turns:
         if t["speaker"] == "agent":
-            last_topic = t.get("topic")
+            last_topic = resolve_topic(t["text"], t.get("topic"), client)
         elif last_topic:
             out[last_topic] = t["text"]  # last answer wins
     return out
 
 
 def baseline_score(turns: List[dict], client: ClientConfig) -> dict:
-    answers = answers_by_topic(turns)
+    answers = answers_by_topic(turns, client)
     criteria = []
     for q in client.questions:
         text = answers.get(q.id)

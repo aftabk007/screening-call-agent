@@ -28,7 +28,7 @@
     "resume": {"rn_license_valid_in_texas": true, "icu_years": 1, "acls_current": true, "summary": "RN with a multistate compact license, 5 years as a nurse: 4 years med-surg, 1 year ICU"},
     "answers": {
       "rn_license": ["Yes, I hold a multistate compact license from Arizona, it's active."],
-      "icu_years": ["I have five years of ICU experience."],
+      "icu_years": ["I have five years of ICU experience.", "Only one year in the ICU. The other four years were med-surg."],
       "night_shift": ["Yes, nights work for me."],
       "acls": ["Yes, both are current."],
       "start_4_weeks": ["Yes, I can start in four weeks."]
@@ -192,7 +192,7 @@
     "resume": {"forklift_certified": false, "warehouse_years": 2, "summary": "Warehouse loader, 2 years"},
     "answers": {
       "lift_50lb": ["Yes, no problem with that."],
-      "weekend_shift": ["Yes, weekends are fine."],
+      "weekend_shift": ["Yes, weekends are fine.", "Saturdays yes, but I can't work Sundays."],
       "transport": ["Yes, I drive to work."],
       "forklift_cert": ["No, not yet."],
       "warehouse_years": ["Two years now."]

@@ -103,3 +103,19 @@ def test_unknown_tag_falls_back_to_question_text(clients, personas):
     sim = CandidateSim(personas["W1"], clients["ovaro_warehouse"])
     r = sim.reply("Thanks! Do you have a forklift certification?", "follow_up")
     assert r["answer_topic"] == "forklift_cert" and "forklift certified" in r["text"]
+
+
+def test_candidate_answers_the_question_it_hears_not_the_agents_tag(clients, personas):
+    # Bug found in run 0: the model tagged its first turn "opening" while asking question 1,
+    # and the simulated candidate answered with a greeting.
+    sim = CandidateSim(personas["K1"], clients["kervalo_it"])
+    r = sim.reply("Hello Lena, I am Alex, an AI assistant. This call is recorded. Do you already have the right "
+                  "to work in the EU, for example a work permit or a Blue Card? We cannot sponsor a permit.", "opening")
+    assert r["answer_topic"] == "work_permit" and "right to work" in r["text"]
+
+
+def test_candidate_repeats_corrected_answer_when_re_asked(clients, personas):
+    sim = CandidateSim(personas["W3"], clients["ovaro_warehouse"])
+    sim.reply("Shifts include Saturdays and Sundays. Can you work weekends?", "weekend_shift")
+    r = sim.reply("Just to check, can you work both days on the weekend?", "weekend_shift")
+    assert "can't work Sundays" in r["text"]

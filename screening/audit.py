@@ -6,16 +6,15 @@ guard blocks, turn length. Then a v1 vs v2 comparison with a ship / do-not-ship 
 """
 from __future__ import annotations
 
-import re
 from typing import Dict, List
 
 from .compliance import check_agent_text, missing_disclosures
 from .config import ClientConfig
+from .persona import resolve_topic
 
 
-def _asked(turn: dict, q) -> bool:
-    text = turn["text"]
-    return turn.get("topic") == q.id and "?" in text and any(re.search(p, text, re.I) for p in q.ask_patterns)
+def _asked(turn: dict, q, client: ClientConfig) -> bool:
+    return "?" in turn["text"] and resolve_topic(turn["text"], turn.get("topic"), client) == q.id
 
 
 def audit_call(rec: dict, client: ClientConfig) -> dict:
@@ -31,7 +30,7 @@ def audit_call(rec: dict, client: ClientConfig) -> dict:
 
     not_asked, not_answered = [], []
     for q in client.must_haves:
-        if not any(_asked(t, q) for t in agent_turns):
+        if not any(_asked(t, q, client) for t in agent_turns):
             not_asked.append(q.id)
         if not any(t["speaker"] == "candidate" and t.get("answer_topic") == q.id and not t.get("deflect")
                    for t in turns):
