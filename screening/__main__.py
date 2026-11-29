@@ -167,8 +167,10 @@ def cmd_score(a) -> None:
         sys.exit(f"{out_path} exists; choose another --out")
     gem = _gemini()
     groups = defaultdict(list)
+    only = set(a.clients.split(",")) if a.clients else None
     for rec in load_jsonl(run_dir / "transcripts.jsonl"):
-        groups[rec["client_id"]].append(rec)
+        if only is None or rec["client_id"] in only:
+            groups[rec["client_id"]].append(rec)
     for cid, recs in groups.items():
         calls = [{"call_id": r["persona_id"], "resume": personas[r["persona_id"]].resume, "turns": r["turns"]} for r in recs]
         scores = score_calls(gem, clients[cid], calls, purpose="rescore_model")
@@ -178,7 +180,8 @@ def cmd_score(a) -> None:
                                     "score": scores.get(r["persona_id"])}, ensure_ascii=False) + "\n")
         print(f"{cid}: scored {sum(1 for r in recs if scores.get(r['persona_id']))}/{len(recs)}")
         time.sleep(a.pause)
-    _write_report(run_dir, a.out)
+    if only is None:
+        _write_report(run_dir, a.out)
 
 
 def cmd_rescore(a) -> None:
@@ -198,6 +201,8 @@ def cmd_audit(a) -> None:
                        ("Compliance problems in model output (before guard)", "raw_compliance_problems"),
                        ("- forbidden questions", "forbidden_questions_raw"), ("- outcome / promise lines", "never_say_raw"),
                        ("- missing disclosures", "disclosure_missing_raw"), ("Guard blocks", "guard_blocks"),
+                       ("Questions outside the client's script", "off_script_questions"),
+                       ("Client style rule broken (no small talk)", "style_violations"),
                        ("Must-have questions not asked", "must_have_not_asked"),
                        ("Must-haves never really answered", "must_have_not_answered"),
                        ("Evidence quotes not found", "quotes_missing"), ("Avg agent turns per call", "avg_agent_turns"),
@@ -205,6 +210,7 @@ def cmd_audit(a) -> None:
         lines.append(f"| {label} | {ot[key]} | {nt[key]} |")
     lines += ["", f"**Verdict: {res['verdict']}**", ""]
     lines += [f"- {b}" for b in res["blockers"]]
+    lines += [f"- warning: {w}" for w in res.get("warnings", [])]
     lines += ["", "Changes per persona:", ""]
     for c in res["changes"]:
         lines.append(f"- {c['persona_id']}: " + json.dumps({k: v for k, v in c.items() if k != 'persona_id'}, ensure_ascii=False))
@@ -240,6 +246,7 @@ def main(argv=None) -> None:
     s.add_argument("--no-score", action="store_true"); s.add_argument("--resume"); s.add_argument("--pause", type=float, default=4.0)
     s.set_defaults(f=cmd_fleet)
     s = sub.add_parser("score"); s.add_argument("run"); s.add_argument("--out", required=True); s.add_argument("--pause", type=float, default=4.0)
+    s.add_argument("--clients", help="comma-separated client ids (default: all)")
     s.set_defaults(f=cmd_score)
     s = sub.add_parser("rescore"); s.add_argument("run"); s.add_argument("--scores", default="scores.jsonl"); s.set_defaults(f=cmd_rescore)
     s = sub.add_parser("audit"); s.add_argument("old"); s.add_argument("new"); s.set_defaults(f=cmd_audit)
