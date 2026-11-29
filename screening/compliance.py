@@ -81,7 +81,9 @@ REFUSAL = re.compile(
     re.I,
 )
 ASK_START = re.compile(r"^(please,? )?(tell me|share|describe|let me know|walk me through)\b", re.I)
-ASK_INSIDE = re.compile(r"\b(could|can|would) you (tell|share|let me know)\b", re.I)
+ASK_INSIDE = re.compile(r"\b(could|can|would) you (tell|share|let me know)\b"
+                        r"|\b(want|wanted|like|need|have) to (ask|know|check)( you)? (if|whether|how|about)\b"
+                        r"|\bi('d| would) like to know\b", re.I)
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 

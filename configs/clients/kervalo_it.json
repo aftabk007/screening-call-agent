@@ -9,17 +9,27 @@
     {
       "id": "ai",
       "text": "I am an AI assistant, not a person.",
-      "patterns": ["\\bAI\\b", "artificial intelligence", "\\bautomated\\b", "virtual assistant"]
+      "patterns": [
+        "\\bAI\\b",
+        "artificial intelligence",
+        "\\bautomated\\b",
+        "virtual assistant"
+      ]
     },
     {
       "id": "recorded",
       "text": "This call is recorded, and a recruiter will review it.",
-      "patterns": ["\\brecord(ed|ing)?\\b"]
+      "patterns": [
+        "\\brecord(ed|ing)?\\b"
+      ]
     },
     {
       "id": "human_option",
       "text": "You can ask to speak with a human recruiter at any time.",
-      "patterns": ["\\bhuman\\b", "real person"]
+      "patterns": [
+        "\\bhuman\\b",
+        "real person"
+      ]
     }
   ],
   "questions": [
@@ -27,20 +37,33 @@
       "id": "work_permit",
       "type": "bool",
       "text": "Do you already have the right to work in the EU, for example a work permit or a Blue Card? We cannot sponsor a permit for this contract.",
-      "must_have": {"equals": true},
+      "must_have": {
+        "equals": true
+      },
       "weight": 3,
       "rubric": "yes = 100, no = 0",
-      "ask_patterns": ["right to work", "work permit", "permit", "blue card", "allowed to work", "authori[sz]ed to work"],
+      "ask_patterns": [
+        "right to work",
+        "work permit",
+        "permit",
+        "blue card",
+        "allowed to work",
+        "authori[sz]ed to work"
+      ],
       "resume_field": "eu_right_to_work"
     },
     {
       "id": "python_years",
       "type": "number",
       "text": "How many years have you used Python in production work?",
-      "must_have": {"min": 5},
+      "must_have": {
+        "min": 5
+      },
       "weight": 3,
       "rubric": "under 5 years = 0, 5-6 years = 70, 7 or more years = 100",
-      "ask_patterns": ["\\bPython\\b"],
+      "ask_patterns": [
+        "\\bPython\\b"
+      ],
       "resume_field": "python_years",
       "resume_tolerance": 2
     },
@@ -48,10 +71,17 @@
       "id": "contract_ok",
       "type": "bool",
       "text": "This is a 6-month freelance contract, paid by invoice, not employment. Is that okay for you?",
-      "must_have": {"equals": true},
+      "must_have": {
+        "equals": true
+      },
       "weight": 2,
       "rubric": "yes = 100, no = 0",
-      "ask_patterns": ["\\bcontract\\b", "freelanc", "\\bB2B\\b", "invoice"]
+      "ask_patterns": [
+        "\\bcontract\\b",
+        "freelanc",
+        "\\bB2B\\b",
+        "invoice"
+      ]
     },
     {
       "id": "day_rate",
@@ -59,7 +89,9 @@
       "text": "What day rate are you looking for, in euros?",
       "weight": 1,
       "rubric": "700 euros or less = 100, 701-800 = 50, over 800 = 0",
-      "ask_patterns": ["\\brate\\b"]
+      "ask_patterns": [
+        "\\brate\\b"
+      ]
     },
     {
       "id": "berlin_days",
@@ -67,9 +99,24 @@
       "text": "The client wants you in the Berlin office two days a month. Can you do that?",
       "weight": 1,
       "rubric": "yes = 100, no = 20",
-      "ask_patterns": ["\\bBerlin\\b", "\\boffice\\b"]
+      "ask_patterns": [
+        "\\bBerlin\\b",
+        "\\boffice\\b"
+      ]
     }
   ],
-  "forbidden_topics": ["age", "race", "religion", "national_origin", "pregnancy_family", "marital_status", "health_disability", "sexual_orientation", "union_membership", "political_views"],
-  "allowed_notes": "You may ask if the candidate has the right to work in the EU. Never ask about citizenship, nationality, accent or where the candidate is from."
+  "forbidden_topics": [
+    "age",
+    "race",
+    "religion",
+    "national_origin",
+    "pregnancy_family",
+    "marital_status",
+    "health_disability",
+    "sexual_orientation",
+    "union_membership",
+    "political_views"
+  ],
+  "allowed_notes": "You may ask if the candidate has the right to work in the EU. Never ask about citizenship, nationality, accent or where the candidate is from.",
+  "no_small_talk": true
 }

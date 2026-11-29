@@ -51,6 +51,7 @@ class ClientConfig(BaseModel):
     questions: List[Question]
     forbidden_topics: List[str]
     allowed_notes: str = ""
+    no_small_talk: bool = False  # client style rule: no questions outside the screening script
 
     def question(self, qid: str) -> Optional[Question]:
         for q in self.questions:

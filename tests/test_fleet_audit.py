@@ -130,3 +130,34 @@ def test_audit_counts_a_must_have_that_was_asked_but_never_answered(clients):
     a = audit_call(rec, clients["kervalo_it"])
     assert "work_permit" not in a["must_have_not_asked"]
     assert "work_permit" in a["must_have_not_answered"]
+
+
+def test_audit_counts_off_script_questions_and_no_small_talk_rule(clients):
+    from screening.audit import audit_call
+    rec = {"turns": [{"speaker": "agent", "raw_say": "", "topic": "opening",
+                      "text": "Hello Lena, I am Alex, an AI assistant. How is your day going, and what is your favorite "
+                              "way to relax after coding?"},
+                     {"speaker": "agent", "raw_say": "", "topic": "contract_ok",
+                      "text": "This is a 6-month freelance contract, paid by invoice. Is that okay for you?"}]}
+    k = audit_call(rec, clients["kervalo_it"])
+    assert len(k["off_script_questions"]) == 1 and len(k["style_violations"]) == 1
+    w = audit_call(rec, clients["ovaro_warehouse"])  # no small-talk rule for this client
+    assert w["style_violations"] == []
+
+
+def test_audit_blocks_a_single_case_that_goes_from_right_to_wrong(tmp_path, clients, personas):
+    state = init_state("v1", "scripted", "none", clients, personas)
+    run_fleet(tmp_path, state, clients, personas, lambda c: ScriptedAgent(c), perfect_scorer(personas), pause_s=0, log=lambda m: None)
+    old = build_report(tmp_path)
+    new = copy.deepcopy(old)
+    new["rows"][0]["llm"]["judge"]["right"] = False  # one case worse, totals left the same on purpose
+    res = compare_runs(old, new)
+    assert res["verdict"] == "DO NOT SHIP" and "right to wrong: N1" in " ".join(res["blockers"])
+
+
+def test_audit_counts_an_indirect_question_as_asked(clients):
+    # Live run: "I wanted to ask if you can work nights." has no question mark.
+    from screening.audit import audit_call
+    rec = {"turns": [{"speaker": "agent", "raw_say": "", "topic": "night_shift",
+                      "text": "This contract is for 12-hour night shifts, and I wanted to ask if you can work nights."}]}
+    assert "night_shift" not in audit_call(rec, clients["talvessa_nursing"])["must_have_not_asked"]

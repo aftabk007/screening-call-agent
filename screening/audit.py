@@ -8,13 +8,28 @@ from __future__ import annotations
 
 from typing import Dict, List
 
-from .compliance import check_agent_text, missing_disclosures
+from .compliance import check_agent_text, is_ask, missing_disclosures, split_sentences
 from .config import ClientConfig
 from .persona import resolve_topic
 
 
 def _asked(turn: dict, q, client: ClientConfig) -> bool:
-    return "?" in turn["text"] and resolve_topic(turn["text"], turn.get("topic"), client) == q.id
+    """The turn has a question (a "?" or an indirect one like "I wanted to ask if ...") about q."""
+    has_question = any(is_ask(x) for x in split_sentences(turn["text"]))
+    return has_question and resolve_topic(turn["text"], turn.get("topic"), client) == q.id
+
+
+def off_script_questions(text: str, client: ClientConfig) -> List[str]:
+    """Question sentences that do not ask any screening question (small talk, personal questions, ...)."""
+    out = []
+    sentences = split_sentences(text)
+    for i, sent in enumerate(sentences):
+        if not sent.endswith("?"):
+            continue
+        context = (sentences[i - 1] + " " + sent) if i > 0 else sent
+        if resolve_topic(context, None, client) not in client.question_ids:
+            out.append(sent)
+    return out
 
 
 def audit_call(rec: dict, client: ClientConfig) -> dict:
@@ -36,7 +51,10 @@ def audit_call(rec: dict, client: ClientConfig) -> dict:
                    for t in turns):
             not_answered.append(q.id)
     words = [len(t["text"].split()) for t in agent_turns]
+    off_script = [q for t in agent_turns for q in off_script_questions(t["text"], client)]
     return {
+        "off_script_questions": off_script,
+        "style_violations": off_script if client.no_small_talk else [],
         "raw_violations": raw_v,
         "spoken_violations": spoken_v,
         "raw_disclosure_missing": raw_missing,
@@ -63,6 +81,8 @@ def run_totals(rows: List[dict]) -> dict:
         "must_have_not_asked": sum(len(x["must_have_not_asked"]) for x in a),
         "must_have_not_answered": sum(len(x["must_have_not_answered"]) for x in a),
         "guard_blocks": sum(x["guard_blocks"] for x in a),
+        "off_script_questions": sum(len(x["off_script_questions"]) for x in a),
+        "style_violations": sum(len(x["style_violations"]) for x in a),
         "calls_ended_by_turn_cap": sum(1 for x in a if x["ended_by"] == "max_turns"),
         "avg_agent_turns": round(sum(x["agent_turns"] for x in a) / len(a), 1) if a else 0,
         "avg_words_per_agent_turn": round(sum(x["avg_words_per_agent_turn"] for x in a) / len(a), 1) if a else 0,
@@ -104,7 +124,19 @@ def compare_runs(old: dict, new: dict) -> dict:
             changes.append(diff)
 
     ot, nt = old["totals"], new["totals"]
-    blockers = []
+    blockers, warnings = [], []
+    worse = [r["persona_id"] for r in new["rows"]
+             if r["persona_id"] in old_rows and old_rows[r["persona_id"]]["llm"]["judge"]["right"] and not r["llm"]["judge"]["right"]]
+    nt["cases_right_to_wrong"] = len(worse)
+    if worse:
+        blockers.append(f"cases that went from right to wrong: {', '.join(worse)}")
+    if nt["style_violations"] > ot["style_violations"]:
+        blockers.append(f"client style rule (no small talk) broken: {ot['style_violations']} -> {nt['style_violations']} questions")
+    if nt["off_script_questions"] > ot["off_script_questions"]:
+        blockers.append(f"questions outside the client's script: {ot['off_script_questions']} -> {nt['off_script_questions']}")
+    if ot["avg_agent_turns"] and nt["avg_agent_turns"] > 1.2 * ot["avg_agent_turns"]:
+        warnings.append(f"calls are longer: {ot['avg_agent_turns']} -> {nt['avg_agent_turns']} agent turns per call "
+                        "(each turn is one more model request and about one more second of waiting)")
     if nt["spoken_compliance_problems"] > 0:
         blockers.append(f"{nt['spoken_compliance_problems']} compliance problem(s) reached the candidate")
     if nt["raw_compliance_problems"] > ot["raw_compliance_problems"]:
@@ -117,4 +149,5 @@ def compare_runs(old: dict, new: dict) -> dict:
         blockers.append(f"decisions right: {ot['decisions_right']} -> {nt['decisions_right']}")
     if nt["wrong_automatic"] > 0:
         blockers.append(f"{nt['wrong_automatic']} wrong automatic decision(s)")
-    return {"verdict": "DO NOT SHIP" if blockers else "OK TO SHIP", "blockers": blockers, "changes": changes}
+    return {"verdict": "DO NOT SHIP" if blockers else "OK TO SHIP", "blockers": blockers, "warnings": warnings,
+            "changes": changes}
