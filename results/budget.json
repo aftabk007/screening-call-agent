@@ -1,0 +1,176 @@
+{
+ "limit": 100,
+ "used": 25,
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-11-29 22:29:54",
+   "purpose": "smoke:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 967
+  },
+  {
+   "n": 2,
+   "at": "2026-11-29 22:30:05",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "ok",
+   "ms": 2323
+  },
+  {
+   "n": 3,
+   "at": "2026-11-29 22:30:11",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1665
+  },
+  {
+   "n": 4,
+   "at": "2026-11-29 22:30:17",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "http_429"
+  },
+  {
+   "n": 5,
+   "at": "2026-11-29 22:30:37",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "http_429"
+  },
+  {
+   "n": 6,
+   "at": "2026-11-29 22:31:18",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1803
+  },
+  {
+   "n": 7,
+   "at": "2026-11-29 22:31:24",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "ok",
+   "ms": 2237
+  },
+  {
+   "n": 8,
+   "at": "2026-11-29 22:31:30",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "http_429"
+  },
+  {
+   "n": 9,
+   "at": "2026-11-29 22:31:50",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1743
+  },
+  {
+   "n": 10,
+   "at": "2026-11-29 22:31:56",
+   "purpose": "fleet_turns:kervalo_it:v1",
+   "status": "ok",
+   "ms": 1714
+  },
+  {
+   "n": 11,
+   "at": "2026-11-29 22:32:02",
+   "purpose": "fleet_score:kervalo_it",
+   "status": "ok",
+   "ms": 4121
+  },
+  {
+   "n": 12,
+   "at": "2026-11-29 22:32:10",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 2692
+  },
+  {
+   "n": 13,
+   "at": "2026-11-29 22:32:17",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "http_429"
+  },
+  {
+   "n": 14,
+   "at": "2026-11-29 22:32:37",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 2088
+  },
+  {
+   "n": 15,
+   "at": "2026-11-29 22:32:43",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1608
+  },
+  {
+   "n": 16,
+   "at": "2026-11-29 22:32:49",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1540
+  },
+  {
+   "n": 17,
+   "at": "2026-11-29 22:32:55",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1792
+  },
+  {
+   "n": 18,
+   "at": "2026-11-29 22:33:00",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1864
+  },
+  {
+   "n": 19,
+   "at": "2026-11-29 22:33:06",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 987
+  },
+  {
+   "n": 20,
+   "at": "2026-11-29 22:33:11",
+   "purpose": "fleet_turns:ovaro_warehouse:v1",
+   "status": "ok",
+   "ms": 1171
+  },
+  {
+   "n": 21,
+   "at": "2026-11-29 22:33:16",
+   "purpose": "fleet_score:ovaro_warehouse",
+   "status": "ok",
+   "ms": 5512
+  },
+  {
+   "n": 22,
+   "at": "2026-11-29 22:33:26",
+   "purpose": "fleet_turns:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 1836
+  },
+  {
+   "n": 23,
+   "at": "2026-11-29 22:33:32",
+   "purpose": "fleet_turns:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 1577
+  },
+  {
+   "n": 24,
+   "at": "2026-11-29 22:33:37",
+   "purpose": "fleet_turns:talvessa_nursing:v1",
+   "status": "ok",
+   "ms": 1661
+  },
+  {
+   "n": 25,
+   "at": "2026-11-29 22:33:43",
+   "purpose": "fleet_turns:talvessa_nursing:v1",
+   "status": "sent"
+  }
+ ]
+}

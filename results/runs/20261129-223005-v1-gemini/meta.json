@@ -1,0 +1,8 @@
+{
+ "prompt_version": "v1",
+ "agent": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "thinking": "minimal",
+ "gemini_requests": 24,
+ "note": "Run 0. Stopped by hand during the Talvessa group (3 steps done, not written or scored). Broken harness: the simulated candidate trusted the agent's TOPIC tag. The model tagged its first turn 'opening' while asking question 1, so the candidate answered with a greeting and the first must-have was never answered in any of the 12 finished calls. Fixed in screening/persona.py (resolve_topic). Kept as evidence of what the audit and the evidence check do and do not catch."
+}
